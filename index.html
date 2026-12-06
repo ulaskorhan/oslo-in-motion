@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="styles.css?v=18" />
+  <link rel="stylesheet" href="styles.css?v=20" />
 </head>
 <body>
   <div id="app">
@@ -31,6 +31,7 @@
         <svg class="logo" viewBox="2 2 302 130" aria-hidden="true">
           <path class="logo-body" d="M96 101 A30 30 0 0 0 36 101 H22 Q10 101 10 89 V24 Q10 10 24 10 H266 Q280 10 284 22 L296 58 V89 Q296 101 284 101 H278 A30 30 0 0 0 218 101"/>
           <path class="logo-roof" d="M24 10 H266"/>
+          <path class="logo-snow" d="M12 14 Q10 -2 30 -1 Q46 -10 66 -3 Q88 -11 112 -3 Q136 -12 160 -4 Q184 -11 208 -3 Q232 -10 252 -2 Q278 -4 284 18 Q276 8 258 11 L251 20 L245 11 Q170 8 98 11 L92 21 L86 11 Q50 10 36 12 Q20 11 12 14 Z"/>
           <path class="logo-win" d="M24 24 H46 V50 H24 Z"/>
           <path class="logo-win" d="M258 24 H274 L282 50 H258 Z"/>
           <circle class="logo-light" cx="289" cy="80" r="4"/>
@@ -45,6 +46,10 @@
         </svg>
         <span class="brand-text"><span class="brand-name">in Motion</span><span class="brand-sub" id="brand-sub">Oslo public transport, live</span></span>
       </a>
+      <button class="jul-tab" id="jul-tab" type="button" hidden>
+        <svg class="jul-flake" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"/><path d="m9.5 3.6 2.5 2.2 2.5-2.2M9.5 20.4l2.5-2.2 2.5 2.2M3.8 10l3.2-.9-.7-3.2M20.2 14l-3.2.9.7 3.2M3.8 14l3.2.9-.7 3.2M20.2 10l-3.2-.9.7-3.2"/></g></svg>
+        <span class="jul-text"><b>God jul</b><small id="jul-count"></small></span>
+      </button>
       <div class="head-right">
         <div class="language-toggle" role="group" aria-label="Choose language"><button id="lang-en" type="button">EN</button><button id="lang-no" type="button">NO</button></div>
         <button class="theme-toggle" id="theme-toggle" type="button">
@@ -152,5 +157,6 @@
   <script src="ruter-routes-07.js?v=2"></script>
   <script src="ruter-routes-08.js?v=2"></script>
   <script src="app.js?v=22"></script>
+  <script src="jul.js?v=4"></script>
 </body>
 </html>

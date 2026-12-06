@@ -461,3 +461,38 @@ main { min-height: 0; display: grid; grid-template-columns: 380px 1fr; }
 .stop-sheet .sp-lines { max-height: none; }
 .sp-note { margin-top: 8px; color: var(--muted); font-size: 10.5px; }
 .sp-more { border: 0; background: none; padding: 2px 0; color: var(--accent); font-weight: 600; font-size: 11.5px; }
+
+/* ── God jul (1 to 25 December, see jul.js) ─────── */
+.jul-tab { --jul: #c8102e; position: relative; display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px 0 10px; border: 0; border-radius: 12px; background: var(--jul); color: #fff; cursor: pointer; box-shadow: 0 2px 0 #8c0b20, 0 6px 16px #c8102e40; font-family: inherit; flex: none; transition: transform .15s ease, box-shadow .15s ease; }
+.jul-tab[hidden] { display: none; }
+.jul-tab::before { content: ""; position: absolute; inset: 3px; border: 1.5px dashed #ffffff70; border-radius: 9px; pointer-events: none; }
+.jul-tab:hover { transform: translateY(-1px); box-shadow: 0 3px 0 #8c0b20, 0 10px 22px #c8102e55; }
+.jul-tab:active { transform: translateY(1px); box-shadow: 0 1px 0 #8c0b20, 0 3px 8px #c8102e40; }
+.jul-tab:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.jul-flake { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.jul-flake g { transform-origin: 12px 12px; animation: jul-turn 12s linear infinite; }
+.jul-tab:hover .jul-flake g { animation-duration: 3s; }
+@keyframes jul-turn { to { transform: rotate(360deg); } }
+.jul-text { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.05; }
+.jul-text b { font: 800 15px/1 Manrope, sans-serif; letter-spacing: -.01em; }
+.jul-text small { margin-top: 3px; font-size: 10.5px; opacity: .88; white-space: nowrap; }
+.jul-tab.jingle { animation: jul-jingle .7s ease; }
+@keyframes jul-jingle { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-6deg) scale(1.04); } 40% { transform: rotate(5deg); } 60% { transform: rotate(-3deg); } 80% { transform: rotate(2deg); } }
+.jul-snow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 5000; pointer-events: none; display: none; }
+.jul-snow.on { display: block; }
+.logo-snow { fill: #fff; stroke: #7fa6cb; stroke-width: 3.5; stroke-linejoin: round; transform-origin: 150px 12px; transform: scaleY(0); opacity: 0; transition: transform 6s ease-out, opacity 2s ease; }
+.brand.snowed .logo-snow { transform: scaleY(1); opacity: 1; transition: transform 5s ease-out 1s, opacity .6s ease .8s; }
+body.snowing .logo-wheel { animation-duration: .6s; }
+@media (max-width: 860px) {
+  .jul-tab { height: 34px; padding: 0 10px 0 8px; gap: 6px; }
+  .jul-text small { display: none; }
+  .jul-text b { font-size: 14px; }
+  .jul-flake { width: 17px; height: 17px; }
+}
+@media (max-width: 400px) {
+  .brand-text { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jul-flake g, .jul-tab.jingle { animation: none; }
+  .logo-snow, .brand.snowed .logo-snow { transition: opacity .3s ease; }
+}
