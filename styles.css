@@ -463,7 +463,7 @@ main { min-height: 0; display: grid; grid-template-columns: 380px 1fr; }
 .sp-more { border: 0; background: none; padding: 2px 0; color: var(--accent); font-weight: 600; font-size: 11.5px; }
 
 /* ── God jul (1 to 25 December, see jul.js) ─────── */
-.jul-tab { --jul: #c8102e; position: relative; display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px 0 10px; border: 0; border-radius: 12px; background: var(--jul); color: #fff; cursor: pointer; box-shadow: 0 2px 0 #8c0b20, 0 6px 16px #c8102e40; font-family: inherit; flex: none; transition: transform .15s ease, box-shadow .15s ease; }
+.jul-tab { --jul: #c8102e; position: relative; display: inline-flex; align-items: center; gap: 9px; height: 46px; padding: 0 16px 2px 12px; border: 0; border-radius: 12px; background: var(--jul); color: #fff; cursor: pointer; box-shadow: 0 2px 0 #8c0b20, 0 6px 16px #c8102e40; font-family: inherit; flex: none; transition: transform .15s ease, box-shadow .15s ease; }
 .jul-tab[hidden] { display: none; }
 .jul-tab::before { content: ""; position: absolute; inset: 3px; border: 1.5px dashed #ffffff70; border-radius: 9px; pointer-events: none; }
 .jul-tab:hover { transform: translateY(-1px); box-shadow: 0 3px 0 #8c0b20, 0 10px 22px #c8102e55; }
@@ -474,8 +474,8 @@ main { min-height: 0; display: grid; grid-template-columns: 380px 1fr; }
 .jul-tab:hover .jul-flake g { animation-duration: 3s; }
 @keyframes jul-turn { to { transform: rotate(360deg); } }
 .jul-text { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.05; }
-.jul-text b { font: 800 15px/1 Manrope, sans-serif; letter-spacing: -.01em; }
-.jul-text small { margin-top: 3px; font-size: 10.5px; opacity: .88; white-space: nowrap; }
+.jul-text b { font: 700 21px/.9 'Dancing Script', cursive; letter-spacing: .01em; }
+.jul-text small { margin-top: 2px; font: 600 13px/1 'Dancing Script', cursive; opacity: .92; white-space: nowrap; }
 .jul-tab.jingle { animation: jul-jingle .7s ease; }
 @keyframes jul-jingle { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-6deg) scale(1.04); } 40% { transform: rotate(5deg); } 60% { transform: rotate(-3deg); } 80% { transform: rotate(2deg); } }
 .jul-snow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 5000; pointer-events: none; display: none; }
@@ -486,7 +486,7 @@ body.snowing .logo-wheel { animation-duration: .6s; }
 @media (max-width: 860px) {
   .jul-tab { height: 34px; padding: 0 10px 0 8px; gap: 6px; }
   .jul-text small { display: none; }
-  .jul-text b { font-size: 14px; }
+  .jul-text b { font-size: 20px; }
   .jul-flake { width: 17px; height: 17px; }
 }
 @media (max-width: 400px) {
